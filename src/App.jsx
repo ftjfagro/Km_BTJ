@@ -2338,7 +2338,7 @@ function RevisaoRelatorio({ periodo, records, despesas, taxas, colaboradores, us
           <div className="px-3.5 py-2.5" style={{ background: "#EEEDFE" }}>
             <p className="text-xs font-semibold" style={{ color: "#26215C" }}>✎ O aprovador pediu revisão · rodada {det.revisao.rodada || 1}</p>
             <p className="text-[11px] mt-0.5" style={{ color: "#3C3489" }}>
-              {(det.revisao.itens || []).length} dia(s) marcado(s){det.revisao.solicitadoPorNome ? ` · por ${det.revisao.solicitadoPorNome}` : ""}
+              {(det.revisao.itens || []).length ? `${det.revisao.itens.length} dia(s) marcado(s)` : "Devolução geral — ajuste os lançamentos do período"}{det.revisao.solicitadoPorNome ? ` · por ${det.revisao.solicitadoPorNome}` : ""}
             </p>
             {det.revisao.observacao && <p className="text-[11px] mt-1" style={{ color: "#3C3489" }}>Obs.: {det.revisao.observacao}</p>}
           </div>
