@@ -1116,7 +1116,8 @@ function DespesaManual({ carros, carroInicial, empresas, empresaInicial, limites
   const galCupomRef = useRef(null);
 
   const [lendoCupom, setLendoCupom] = useState(false);
-  const [usarIA, setUsarIA] = useState(true);
+  // Desligado por padrão: a pessoa liga a cada lançamento, se quiser.
+  const [usarIA, setUsarIA] = useState(false);
 
   // ─── Rateio ────────────────────────────────────────────────────────────
   const [pessoas, setPessoas] = useState(1);
