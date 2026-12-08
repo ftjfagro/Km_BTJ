@@ -502,6 +502,13 @@ async function apiListDespesas(colaborador) {
   return data.despesas || [];
 }
 
+// Limite de retroatividade (mesmo valor do backend: 90 dias).
+function dataMinimaISO() {
+  const d = new Date();
+  d.setDate(d.getDate() - 90);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
 async function apiOcrCupom(base64) {
   const res = await fetch(APPS_SCRIPT_URL, {
     method: "POST",
@@ -1188,6 +1195,7 @@ function DespesaManual({ carros, carroInicial, empresas, empresaInicial, limites
       return;
     }
     if (!valor || Number(valor) <= 0) { avisar("Informe o valor da despesa."); return; }
+    if (data < dataMinimaISO()) { avisar("Data muito antiga. O limite é de 90 dias para trás — confira a data."); return; }
     if (travado && travado(data)) { avisar("Este período já foi fechado e enviado — não dá mais pra lançar despesas nele."); return; }
     if (excede && !escolhaExcedente) {
       avisar(`O valor por pessoa (R$ ${valorPorPessoa.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}) passa do limite de R$ ${limiteAplicavel.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}. Escolha uma das opções abaixo antes de salvar.`);
@@ -1231,7 +1239,7 @@ function DespesaManual({ carros, carroInicial, empresas, empresaInicial, limites
     <Card className="mt-2.5 p-3.5">
       <div className="mb-2.5">
         <p className="text-[11px] text-gray-500 mb-0.5">Data</p>
-        <input type="date" value={data} max={todayISO()} onChange={e => setData(e.target.value)}
+        <input type="date" value={data} max={todayISO()} min={dataMinimaISO()} onChange={e => setData(e.target.value)}
           className="w-full border border-gray-200 rounded-lg px-2 py-1.5 text-sm" />
       </div>
 
